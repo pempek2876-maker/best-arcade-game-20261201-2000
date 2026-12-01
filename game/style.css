@@ -1,0 +1,191 @@
+/* NEON TIDE — HUD and overlays. Dark sea, neon cyan/magenta/yellow. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #02080f;
+  color: #e8f6ff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+#wrap { width: 960px; padding: 10px 0 18px; }
+
+#hud {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 2px 6px 6px;
+}
+
+.hud-side {
+  width: 180px;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: #fb7185;
+  text-shadow: 0 0 12px rgba(251, 113, 133, 0.8);
+  padding-top: 10px;
+}
+
+.hud-right { text-align: right; color: #e8f6ff; text-shadow: none; }
+
+#hud-wave {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #22d3ee;
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.8);
+}
+
+#hud-bombs {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #f472b6;
+  margin-top: 2px;
+}
+
+#hud-center { text-align: center; }
+
+#hud-score-label {
+  font-size: 12px;
+  letter-spacing: 6px;
+  color: #7fb3c8;
+}
+
+#hud-score {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 16px rgba(34, 211, 238, 0.9);
+}
+
+#hud-combo {
+  min-height: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #facc15;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+}
+
+#rapid-wrap {
+  height: 4px;
+  background: rgba(127, 179, 200, 0.25);
+  margin: 0 6px 6px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#hud-rapid {
+  height: 100%;
+  width: 0;
+  background: #facc15;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.9);
+}
+
+#stage { position: relative; width: 960px; height: 600px; }
+
+#game {
+  display: block;
+  width: 960px;
+  height: 600px;
+  background: #06121f;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 8px;
+  cursor: crosshair;
+}
+
+#banner {
+  position: absolute;
+  top: 46%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(34, 211, 238, 1), 0 2px 0 rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(2, 8, 15, 0.72);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.overlay h1 {
+  margin: 0;
+  font-size: 64px;
+  letter-spacing: 8px;
+  color: #22d3ee;
+  text-shadow: 0 0 24px rgba(34, 211, 238, 0.9), 0 0 60px rgba(244, 114, 182, 0.5);
+}
+
+#gameover h1 { color: #fb7185; text-shadow: 0 0 24px rgba(251, 113, 133, 0.9); }
+
+.tagline { font-size: 18px; color: #bfe9ff; margin: 8px 0 4px; }
+.controls { font-size: 15px; line-height: 1.7; color: #e8f6ff; }
+.hint { font-size: 13px; line-height: 1.6; color: #7fb3c8; }
+
+.start {
+  margin-top: 18px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #facc15;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+.final-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 48px;
+  margin: 18px 0 6px;
+}
+
+.final-grid div span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #7fb3c8;
+}
+
+.final-grid div strong { font-size: 34px; color: #ffffff; }
+
+#restart-btn {
+  margin-top: 16px;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #06121f;
+  background: #22d3ee;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.7);
+}
+
+#restart-btn:hover { background: #67e8f9; }
+
+#foot {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: #5b8296;
+}
+
+.hidden { display: none !important; }

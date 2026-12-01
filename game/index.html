@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON TIDE — arcade wave survival</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <header id="hud">
+    <div id="hud-lives" class="hud-side" title="Lives">♥♥♥</div>
+    <div id="hud-center">
+      <div id="hud-score-label">SCORE</div>
+      <div id="hud-score">0</div>
+      <div id="hud-combo"></div>
+    </div>
+    <div class="hud-side hud-right">
+      <div id="hud-wave">WAVE 1</div>
+      <div id="hud-bombs">BOMB ×1</div>
+    </div>
+  </header>
+  <div id="rapid-wrap" title="Rapid fire time left"><div id="hud-rapid"></div></div>
+  <div id="stage">
+    <canvas id="game" width="960" height="600"></canvas>
+    <div id="banner" class="hidden"></div>
+    <div id="menu" class="overlay">
+      <h1>NEON TIDE</h1>
+      <p class="tagline">Ride the neon sea. Survive the waves.</p>
+      <p class="controls">WASD / arrows — move &nbsp;·&nbsp; mouse — aim &nbsp;·&nbsp; click / space — shoot<br>
+      B — tide bomb &nbsp;·&nbsp; P — pause &nbsp;·&nbsp; M — mute</p>
+      <p class="hint">Drifter 10 · Dart 25 · Spitter 50 · clear a wave for +100 × wave<br>
+      5 kills without a hit doubles every score · grab S / R / B pickups</p>
+      <p class="start">CLICK OR PRESS ENTER TO PLAY</p>
+    </div>
+    <div id="gameover" class="overlay hidden">
+      <h1>GAME OVER</h1>
+      <p class="tagline">The tide takes another skiff.</p>
+      <div class="final-grid">
+        <div><span>FINAL SCORE</span><strong id="final-score">0</strong></div>
+        <div><span>WAVE REACHED</span><strong id="final-wave">1</strong></div>
+        <div><span>ENEMIES SUNK</span><strong id="final-kills">0</strong></div>
+        <div><span>BEST</span><strong id="final-best">0</strong></div>
+      </div>
+      <button id="restart-btn" type="button">PLAY AGAIN (R)</button>
+      <p class="start">press R to restart</p>
+    </div>
+    <div id="paused" class="overlay hidden">
+      <h1>PAUSED</h1>
+      <p class="start">press P to resume</p>
+    </div>
+  </div>
+  <footer id="foot">NEON TIDE — an original arcade game · no network, no libraries, just canvas + WebAudio</footer>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
